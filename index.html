@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Studio - Tu Negocio Premium en 12 Semanas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink-900: #1a1a1a;
+            --ink-700: #3d3d3d;
+            --ink-500: #6b6b6b;
+            --ink-400: #8a8a8a;
+            --ink-300: #a8a8a8;
+            --ink-200: #d4d4d4;
+            --ink-100: #e8e8e8;
+            --ink-50: #f2f2f2;
+            --warm: #fafaf8;
+            --cream: #f5f4f2;
+            --brand-navy: #1a3a5c;
+            --brand-navy-deep: #0f2740;
+            --brand-cyan: #3bb5d0;
+            --brand-cyan-light: #e8f7fb;
+            --accent-amber: #e8a040;
+            --accent-amber-light: #fef7ec;
+            --accent-sage: #2a7a9e;
+            --accent-sage-light: #eaf5f9;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #fff;
+            color: var(--ink-900);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            overflow-x: hidden;
+        }
+
+        /* ===== SCROLL PROGRESS ===== */
+        #scrollProgress { position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--brand-navy),var(--brand-cyan));width:0%;z-index:100;transition:width 0.05s linear; }
+
+        /* ===== NAV ===== */
+        nav { position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 0;transition:background 0.4s,box-shadow 0.4s,padding 0.4s; }
+        .nav-scrolled { background:rgba(255,255,255,0.95)!important;backdrop-filter:blur(24px);box-shadow:0 1px 0 rgba(0,0,0,0.06);padding:10px 0; }
+        .nav-logo-group { display:flex;align-items:center;gap:12px;text-decoration:none; }
+        .nav-logo-group img { height:46px;width:auto;transition:height 0.4s; }
+        .nav-scrolled .nav-logo-group img { height:36px; }
+        .nav-brand-name { font-size:20px;font-weight:700;color:var(--brand-navy);letter-spacing:-0.02em;transition:font-size 0.4s; }
+        .nav-scrolled .nav-brand-name { font-size:17px; }
+        .nav-link { color:var(--ink-500);text-decoration:none;font-size:14px;font-weight:500;position:relative;transition:color 0.25s;letter-spacing:0.01em; }
+        .nav-link::after { content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(--brand-cyan);transition:width 0.3s cubic-bezier(0.25,0.46,0.45,0.94); }
+        .nav-link:hover { color:var(--brand-navy); }
+        .nav-link:hover::after { width:100%; }
+        .nav-link.active { color:var(--brand-navy); }
+        .nav-link.active::after { width:100%;background:var(--brand-cyan); }
+
+        /* ===== BUTTONS ===== */
+        .btn-primary { background:var(--brand-navy);color:#fff;padding:13px 28px;border-radius:8px;font-weight:600;font-size:15px;font-family:'Plus Jakarta Sans',sans-serif;border:none;cursor:pointer;transition:transform 0.25s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.25s,background 0.3s;display:inline-flex;align-items:center;gap:8px;text-decoration:none; }
+        .btn-primary:hover { background:var(--brand-cyan);transform:translateY(-2px);box-shadow:0 8px 28px rgba(59,181,208,0.35); }
+        .btn-primary:active { transform:translateY(0) scale(0.98); }
+        .btn-primary:focus-visible { outline:2px solid var(--brand-cyan);outline-offset:3px; }
+        .btn-secondary { background:transparent;color:var(--brand-navy);padding:13px 28px;border-radius:8px;font-weight:600;font-size:15px;font-family:'Plus Jakarta Sans',sans-serif;border:1.5px solid var(--ink-200);cursor:pointer;transition:transform 0.25s cubic-bezier(0.34,1.56,0.64,1),border-color 0.25s,background 0.25s;display:inline-flex;align-items:center;gap:8px;text-decoration:none; }
+        .btn-secondary:hover { border-color:var(--brand-cyan);transform:translateY(-2px);background:var(--brand-cyan-light); }
+        .btn-secondary:active { transform:translateY(0); }
+        .btn-secondary:focus-visible { outline:2px solid var(--brand-navy);outline-offset:3px; }
+        .btn-white { background:#fff;color:var(--brand-navy);padding:14px 32px;border-radius:8px;font-weight:600;font-size:15px;font-family:'Plus Jakarta Sans',sans-serif;border:none;cursor:pointer;transition:transform 0.25s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.25s;display:inline-flex;align-items:center;gap:8px;text-decoration:none; }
+        .btn-white:hover { transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,255,255,0.3); }
+        .btn-white:active { transform:translateY(0); }
+        .btn-white:focus-visible { outline:2px solid #fff;outline-offset:3px; }
+
+        /* ===== LABEL ===== */
+        .label { display:inline-flex;align-items:center;gap:6px;padding:6px 16px;background:var(--brand-cyan-light);color:var(--accent-sage);border-radius:100px;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase; }
+
+        /* ===== HERO ===== */
+        .hero-section { position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:140px 32px 80px; }
+        .hero-bg { position:absolute;inset:0;overflow:hidden;pointer-events:none; }
+        .hero-mesh { position:absolute;inset:-20%;background:radial-gradient(ellipse 60% 50% at 20% 30%,rgba(59,181,208,0.12) 0%,transparent 70%),radial-gradient(ellipse 50% 60% at 80% 20%,rgba(26,58,92,0.08) 0%,transparent 70%),radial-gradient(ellipse 40% 50% at 60% 80%,rgba(232,160,64,0.07) 0%,transparent 70%);animation:meshFloat 20s ease-in-out infinite; }
+        @keyframes meshFloat { 0%,100%{transform:translate(0,0) rotate(0deg);}25%{transform:translate(30px,-20px) rotate(1deg);}50%{transform:translate(-20px,30px) rotate(-1deg);}75%{transform:translate(20px,10px) rotate(0.5deg);} }
+        .hero-grid { position:absolute;inset:0;background-image:linear-gradient(rgba(26,58,92,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(26,58,92,0.03) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,black 0%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,black 0%,transparent 80%); }
+        .hero-glow-ring { position:absolute;width:600px;height:600px;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(59,181,208,0.08) 0%,transparent 60%);animation:glowPulse 4s ease-in-out infinite alternate; }
+        @keyframes glowPulse { 0%{transform:translate(-50%,-50%) scale(0.9);opacity:0.5;}100%{transform:translate(-50%,-50%) scale(1.15);opacity:1;} }
+
+        /* ===== ELEGANT SHAPES ===== */
+        .elegant-shape {
+            position:absolute;pointer-events:none;
+            opacity:0;transform:translateY(-150px);
+        }
+        .elegant-shape.animate-in {
+            animation:shapeEntrance 2.4s cubic-bezier(0.23,0.86,0.39,0.96) forwards;
+        }
+        .elegant-shape .shape-float {
+            animation:shapeFloat 12s ease-in-out infinite;
+        }
+        .elegant-shape .shape-pill {
+            border-radius:9999px;
+            border:2px solid rgba(59,181,208,0.15);
+            backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+            box-shadow:0 8px 32px 0 rgba(59,181,208,0.08);
+            position:relative;overflow:hidden;
+        }
+        .elegant-shape .shape-pill::after {
+            content:'';position:absolute;inset:0;border-radius:9999px;
+            background:radial-gradient(circle at 50% 50%,rgba(255,255,255,0.15),transparent 70%);
+        }
+        @keyframes shapeEntrance {
+            0% { opacity:0;transform:translateY(-150px) rotate(var(--shape-rotate-start)); }
+            50% { opacity:0.6; }
+            100% { opacity:1;transform:translateY(0) rotate(var(--shape-rotate)); }
+        }
+        @keyframes shapeFloat {
+            0%,100% { transform:translateY(0); }
+            50% { transform:translateY(15px); }
+        }
+        .hero-particle { position:absolute;border-radius:50%;pointer-events:none;animation:particleFloat linear infinite; }
+        @keyframes particleFloat { 0%{transform:translateY(100vh) scale(0);opacity:0;}10%{opacity:1;}90%{opacity:1;}100%{transform:translateY(-20vh) scale(1);opacity:0;} }
+        .hero-text-line { overflow:hidden; }
+        .hero-text-inner { transform:translateY(110%);animation:textReveal 1s cubic-bezier(0.16,1,0.3,1) forwards; }
+        .hero-text-inner.delay-1 { animation-delay:0.15s; }
+        .hero-text-inner.delay-2 { animation-delay:0.3s; }
+        @keyframes textReveal { to{transform:translateY(0);} }
+        .hero-fade { opacity:0;transform:translateY(24px);animation:heroFadeUp 0.9s cubic-bezier(0.16,1,0.3,1) forwards; }
+        .hero-fade.d1 { animation-delay:0.5s; }
+        .hero-fade.d2 { animation-delay:0.7s; }
+        .hero-fade.d3 { animation-delay:0.9s; }
+        .hero-fade.d4 { animation-delay:1.1s; }
+        @keyframes heroFadeUp { to{opacity:1;transform:translateY(0);} }
+
+        /* Hero floating mockups */
+        .hero-float-mock { position:absolute;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(15,39,64,0.18);animation:imgFloat 8s ease-in-out infinite;background:#fff;border:1px solid var(--ink-100); }
+        @keyframes imgFloat { 0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-14px) rotate(1deg);} }
+        .avatar-stack { display:flex; }
+        .avatar-stack img { width:32px;height:32px;border-radius:50%;border:2px solid #fff;margin-left:-8px;object-fit:cover; }
+        .avatar-stack img:first-child { margin-left:0; }
+
+        /* ===== CARDS ===== */
+        .card { background:#fff;border:1px solid var(--ink-100);border-radius:12px;transition:transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94),box-shadow 0.4s,border-color 0.3s; }
+        .card:hover { transform:translateY(-6px);box-shadow:0 16px 48px rgba(59,181,208,0.12);border-color:rgba(59,181,208,0.3); }
+        .card-dark { background:var(--brand-navy-deep);border:1px solid rgba(59,181,208,0.08);border-radius:12px;transition:transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94),box-shadow 0.4s,border-color 0.3s;overflow:hidden; }
+        .card-dark:hover { transform:translateY(-6px);box-shadow:0 20px 48px rgba(0,0,0,0.3);border-color:rgba(59,181,208,0.2); }
+        .icon-cyan { background:var(--brand-cyan-light); }
+        .icon-cyan svg { stroke:var(--brand-cyan); }
+        .icon-amber { background:var(--accent-amber-light); }
+        .icon-amber svg { stroke:var(--accent-amber); }
+        .icon-sage { background:var(--accent-sage-light); }
+        .icon-sage svg { stroke:var(--accent-sage); }
+        .icon-navy { background:rgba(26,58,92,0.08); }
+        .icon-navy svg { stroke:var(--brand-navy); }
+
+        /* ===== SCROLL REVEAL ANIMATIONS ===== */
+        .reveal { opacity:0;transform:translateY(40px);transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1),transform 0.9s cubic-bezier(0.16,1,0.3,1); }
+        .reveal.visible { opacity:1;transform:translateY(0); }
+        .reveal-left { opacity:0;transform:translateX(-50px);transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1),transform 0.9s cubic-bezier(0.16,1,0.3,1); }
+        .reveal-left.visible { opacity:1;transform:translateX(0); }
+        .reveal-right { opacity:0;transform:translateX(50px);transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1),transform 0.9s cubic-bezier(0.16,1,0.3,1); }
+        .reveal-right.visible { opacity:1;transform:translateX(0); }
+        .reveal-scale { opacity:0;transform:scale(0.88);transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1),transform 0.9s cubic-bezier(0.16,1,0.3,1); }
+        .reveal-scale.visible { opacity:1;transform:scale(1); }
+        /* Clip reveal — image wipe from bottom */
+        .reveal-clip { clip-path:inset(100% 0 0 0);transition:clip-path 1s cubic-bezier(0.16,1,0.3,1); }
+        .reveal-clip.visible { clip-path:inset(0 0 0 0); }
+        /* Blur-in */
+        .reveal-blur { opacity:0;filter:blur(12px);transform:translateY(20px);transition:opacity 0.8s ease,filter 0.8s ease,transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+        .reveal-blur.visible { opacity:1;filter:blur(0);transform:translateY(0); }
+        /* Rotate-in */
+        .reveal-rotate { opacity:0;transform:perspective(800px) rotateY(8deg) translateX(30px);transition:opacity 0.8s ease,transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+        .reveal-rotate.visible { opacity:1;transform:perspective(800px) rotateY(0) translateX(0); }
+
+        .stagger-children > * { opacity:0;transform:translateY(24px);transition:opacity 0.6s cubic-bezier(0.16,1,0.3,1),transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+        .stagger-children.visible > *:nth-child(1) { transition-delay:0s;opacity:1;transform:translateY(0); }
+        .stagger-children.visible > *:nth-child(2) { transition-delay:0.08s;opacity:1;transform:translateY(0); }
+        .stagger-children.visible > *:nth-child(3) { transition-delay:0.12s;opacity:1;transform:translateY(0); }
+        .stagger-children.visible > *:nth-child(4) { transition-delay:0.18s;opacity:1;transform:translateY(0); }
+        .stagger-children.visible > *:nth-child(5) { transition-delay:0.24s;opacity:1;transform:translateY(0); }
+        .stagger-children.visible > *:nth-child(6) { transition-delay:0.30s;opacity:1;transform:translateY(0); }
+
+        /* ===== TEXT HIGHLIGHT ON SCROLL ===== */
+        .text-highlight { position:relative;display:inline;background:linear-gradient(120deg,rgba(59,181,208,0.15) 0%,rgba(59,181,208,0.15) 100%);background-repeat:no-repeat;background-size:0% 100%;background-position:0 88%;transition:background-size 0.6s cubic-bezier(0.16,1,0.3,1);padding:0 4px;margin:0 -4px; }
+        .text-highlight.active { background-size:100% 100%; }
+
+        /* ===== PARALLAX ===== */
+        .parallax-el { transition:transform 0.1s linear;will-change:transform; }
+
+        /* ===== STATS ===== */
+        .stat-number { font-family:'Plus Jakarta Sans',sans-serif;font-size:44px;font-weight:800;line-height:1;margin-bottom:8px;color:var(--brand-navy); }
+        .stat-bar { width:100%;height:3px;background:var(--ink-100);border-radius:2px;margin-top:12px;overflow:hidden; }
+        .stat-bar-fill { height:100%;background:linear-gradient(90deg,var(--brand-navy),var(--brand-cyan));border-radius:2px;width:0%;transition:width 1.5s cubic-bezier(0.16,1,0.3,1); }
+
+        /* ===== PROCESS ===== */
+        .process-line { position:absolute;top:22px;left:0;right:0;height:1px;background:var(--ink-100); }
+        .process-line-fill { position:absolute;top:0;left:0;height:100%;width:0;background:linear-gradient(90deg,var(--brand-navy),var(--brand-cyan));transition:width 1.5s cubic-bezier(0.16,1,0.3,1); }
+        .process-step-circle { width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink-100);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:700;color:var(--brand-navy);background:#fff;position:relative;z-index:2;transition:background 0.5s,color 0.5s,border-color 0.5s,transform 0.5s cubic-bezier(0.34,1.56,0.64,1); }
+        .process-step.active .process-step-circle { background:var(--brand-navy);color:#fff;border-color:var(--brand-navy);transform:scale(1.15); }
+
+        /* ===== FAQ ===== */
+        .faq-item { border-bottom:1px solid var(--ink-100); }
+        .faq-header { padding:24px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:transparent;border:none;width:100%;text-align:left;font-family:'Plus Jakarta Sans',sans-serif;transition:opacity 0.2s; }
+        .faq-header:hover { opacity:0.65; }
+        .faq-header:focus-visible { outline:2px solid var(--brand-navy);outline-offset:2px; }
+        .faq-content { max-height:0;overflow:hidden;transition:max-height 0.5s cubic-bezier(0.16,1,0.3,1),padding 0.5s,opacity 0.4s;padding:0;opacity:0; }
+        .faq-content.open { max-height:300px;padding:0 0 24px;opacity:1; }
+        .faq-icon { flex-shrink:0;width:32px;height:32px;border-radius:50%;border:1px solid var(--ink-100);display:flex;align-items:center;justify-content:center;transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1),background 0.3s,border-color 0.3s; }
+        .faq-icon.rotated { transform:rotate(45deg);background:var(--brand-navy);border-color:var(--brand-navy); }
+        .faq-icon.rotated svg { stroke:#fff; }
+
+        /* ===== CTA ===== */
+        .cta-bg { position:relative;overflow:hidden; }
+        .cta-bg::before { content:'';position:absolute;width:350px;height:350px;border-radius:50%;background:rgba(59,181,208,0.18);top:-120px;right:-100px;filter:blur(60px);animation:ctaPulse 6s ease-in-out infinite alternate; }
+        .cta-bg::after { content:'';position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(232,160,64,0.08);bottom:-100px;left:-80px;filter:blur(60px);animation:ctaPulse 6s ease-in-out infinite alternate-reverse; }
+        @keyframes ctaPulse { 0%{transform:scale(1);opacity:0.6;}100%{transform:scale(1.3);opacity:1;} }
+
+        /* ===== MARQUEE ===== */
+        .marquee-track { display:flex;animation:marquee 35s linear infinite;width:max-content; }
+        @keyframes marquee { 0%{transform:translateX(0);}100%{transform:translateX(-50%);} }
+        .marquee-item { flex-shrink:0;padding:0 40px;font-size:15px;font-weight:500;color:var(--ink-300);white-space:nowrap;display:flex;align-items:center;gap:12px; }
+        .marquee-dot { width:4px;height:4px;border-radius:50%;background:var(--brand-cyan);opacity:0.5; }
+
+        /* ===== CURSOR ===== */
+        .cursor-dot { position:fixed;width:8px;height:8px;background:var(--brand-cyan);border-radius:50%;pointer-events:none;z-index:9999;mix-blend-mode:difference;transition:transform 0.15s,opacity 0.3s;opacity:0; }
+        .cursor-dot.visible { opacity:1; }
+        .cursor-dot.hovering { transform:scale(5);opacity:0.5; }
+
+        /* ===== TILT ===== */
+        .tilt-card { transform-style:preserve-3d;perspective:1000px; }
+
+        /* ===== SECTION TRANSITIONS ===== */
+        .section-wave { position:relative; }
+        .section-wave::before { content:'';position:absolute;top:-1px;left:0;right:0;height:60px;background:#fff;clip-path:ellipse(55% 100% at 50% 0%);z-index:2; }
+
+        /* ===== MOCKUP UI COMPONENTS ===== */
+        .mockup-browser { background:#fff;border-radius:12px;border:1px solid var(--ink-100);overflow:hidden;box-shadow:0 12px 40px rgba(15,39,64,0.1); }
+        .mockup-browser-bar { background:var(--ink-50);padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--ink-100); }
+        .mockup-dot { width:8px;height:8px;border-radius:50%; }
+        .mockup-browser-url { flex:1;background:#fff;border-radius:4px;padding:4px 12px;font-size:11px;color:var(--ink-400);margin-left:8px;border:1px solid var(--ink-100); }
+
+        .mockup-dashboard { background:var(--brand-navy-deep);border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(15,39,64,0.2);border:1px solid rgba(59,181,208,0.1); }
+        .mockup-sidebar { width:180px;background:rgba(0,0,0,0.2);padding:16px;flex-shrink:0; }
+        .mockup-sidebar-item { padding:8px 12px;border-radius:6px;font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:4px;display:flex;align-items:center;gap:8px; }
+        .mockup-sidebar-item.active { background:rgba(59,181,208,0.15);color:var(--brand-cyan); }
+        .mockup-content { flex:1;padding:20px; }
+        .mockup-metric-card { background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:16px;text-align:center; }
+        .mockup-chart-bar { background:rgba(59,181,208,0.2);border-radius:3px 3px 0 0;transition:height 1s cubic-bezier(0.16,1,0.3,1); }
+        .mockup-chart-bar.active { background:var(--brand-cyan); }
+
+        /* ===== TESTIMONIAL COLUMNS ===== */
+        .testimonials-columns-wrap {
+            display:flex;justify-content:center;gap:24px;
+            max-height:740px;overflow:hidden;
+            -webkit-mask-image:linear-gradient(to bottom,transparent,black 25%,black 75%,transparent);
+            mask-image:linear-gradient(to bottom,transparent,black 25%,black 75%,transparent);
+        }
+        .testimonials-column { overflow:hidden; }
+        .testimonials-column-inner {
+            display:flex;flex-direction:column;gap:24px;padding-bottom:24px;
+            animation:scrollUp var(--scroll-duration,15s) linear infinite;
+        }
+        @keyframes scrollUp { 0%{transform:translateY(0)} 100%{transform:translateY(-50%)} }
+        .testimonial-card {
+            background:#fff;border:1px solid var(--ink-100);border-radius:16px;padding:28px 24px;
+            max-width:320px;width:100%;
+            box-shadow:0 2px 8px rgba(26,58,92,0.04),0 8px 32px rgba(59,181,208,0.06);
+            transition:transform 0.4s cubic-bezier(0.16,1,0.3,1),box-shadow 0.4s cubic-bezier(0.16,1,0.3,1);
+        }
+        .testimonial-card:hover { transform:translateY(-4px);box-shadow:0 12px 40px rgba(59,181,208,0.12); }
+        .testimonials-column:hover .testimonials-column-inner { animation-play-state:paused; }
+
+        /* ===== FEATURE VISUAL ===== */
+        .feature-visual { display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center; }
+        .feature-visual.reverse { direction:rtl; }
+        .feature-visual.reverse > * { direction:ltr; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width:1024px) {
+            .feature-visual { grid-template-columns:1fr!important;gap:32px; }
+            .feature-visual.reverse { direction:ltr; }
+            .mockup-sidebar { display:none; }
+            .testimonials-col-3 { display:none!important; }
+        }
+        @media (max-width:768px) {
+            .nav-links-desktop { display:none!important; }
+            .hero-section { padding:120px 20px 60px!important; }
+            .hero-float-mock { display:none!important; }
+            .grid-3 { grid-template-columns:1fr!important; }
+            .grid-4 { grid-template-columns:repeat(2,1fr)!important; }
+            .testimonials-col-3 { display:none!important; }
+            .testimonials-col-2 { display:none!important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div id="scrollProgress"></div>
+
+<!-- ====== NAV ====== -->
+<nav id="mainNav">
+    <div style="max-width:1200px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;">
+        <a href="#" class="nav-logo-group">
+            <img src="brand_assets/Alta_Studio_Logo_fondoneutro.png" alt="Alta Studio">
+            <span class="nav-brand-name">Alta Studio</span>
+        </a>
+        <div class="nav-links-desktop" style="display:flex;align-items:center;gap:36px;">
+            <a href="#sistema" class="nav-link" data-section="sistema">El Sistema</a>
+            <a href="#proceso" class="nav-link" data-section="proceso">Proceso</a>
+            <a href="#entregables" class="nav-link" data-section="entregables">Entregables</a>
+            <a href="#resultados" class="nav-link" data-section="resultados">Resultados</a>
+            <a href="#faq" class="nav-link" data-section="faq">FAQ</a>
+        </div>
+        <a href="#agendar" class="btn-primary" style="font-size:13px;padding:10px 22px;"><span>Agendar Llamada</span></a>
+    </div>
+</nav>
+
+<!-- ====== HERO ====== -->
+<section class="hero-section">
+    <div class="hero-bg">
+        <div class="hero-mesh"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-glow-ring"></div>
+        <div id="heroParticles"></div>
+
+        <!-- Elegant floating shapes -->
+        <div class="elegant-shape" style="left:-10%;top:15%;--shape-rotate:12deg;--shape-rotate-start:-3deg;animation-delay:0.3s;" data-shape-delay="0.3">
+            <div class="shape-float">
+                <div class="shape-pill" style="width:600px;height:140px;background:linear-gradient(to right,rgba(59,181,208,0.12),transparent);"></div>
+            </div>
+        </div>
+        <div class="elegant-shape" style="right:-5%;top:70%;--shape-rotate:-15deg;--shape-rotate-start:-30deg;animation-delay:0.5s;" data-shape-delay="0.5">
+            <div class="shape-float" style="animation-delay:-4s;">
+                <div class="shape-pill" style="width:500px;height:120px;background:linear-gradient(to right,rgba(232,160,64,0.12),transparent);border-color:rgba(232,160,64,0.12);box-shadow:0 8px 32px 0 rgba(232,160,64,0.06);"></div>
+            </div>
+        </div>
+        <div class="elegant-shape" style="left:5%;bottom:5%;--shape-rotate:-8deg;--shape-rotate-start:-23deg;animation-delay:0.4s;" data-shape-delay="0.4">
+            <div class="shape-float" style="animation-delay:-2s;">
+                <div class="shape-pill" style="width:300px;height:80px;background:linear-gradient(to right,rgba(42,122,158,0.12),transparent);border-color:rgba(42,122,158,0.12);box-shadow:0 8px 32px 0 rgba(42,122,158,0.06);"></div>
+            </div>
+        </div>
+        <div class="elegant-shape" style="right:15%;top:10%;--shape-rotate:20deg;--shape-rotate-start:5deg;animation-delay:0.6s;" data-shape-delay="0.6">
+            <div class="shape-float" style="animation-delay:-6s;">
+                <div class="shape-pill" style="width:200px;height:60px;background:linear-gradient(to right,rgba(232,160,64,0.10),transparent);border-color:rgba(232,160,64,0.10);box-shadow:0 8px 32px 0 rgba(232,160,64,0.05);"></div>
+            </div>
+        </div>
+        <div class="elegant-shape" style="left:20%;top:5%;--shape-rotate:-25deg;--shape-rotate-start:-40deg;animation-delay:0.7s;" data-shape-delay="0.7">
+            <div class="shape-float" style="animation-delay:-8s;">
+                <div class="shape-pill" style="width:150px;height:40px;background:linear-gradient(to right,rgba(59,181,208,0.10),transparent);"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating UI mockups -->
+    <div class="hero-float-mock parallax-el" data-speed="0.03" style="width:220px;top:10%;left:4%;animation-delay:-2s;padding:14px;">
+        <div style="font-size:10px;font-weight:700;color:var(--brand-navy);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.08em;">Pipeline de Ventas</div>
+        <div style="display:flex;gap:4px;margin-bottom:8px;">
+            <div style="flex:1;height:6px;border-radius:3px;background:var(--brand-cyan);"></div>
+            <div style="flex:0.7;height:6px;border-radius:3px;background:var(--accent-amber);"></div>
+            <div style="flex:0.4;height:6px;border-radius:3px;background:var(--accent-sage);"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--ink-400);">
+            <span>Leads: 42</span><span>Llamadas: 18</span><span>Ventas: 7</span>
+        </div>
+    </div>
+    <div class="hero-float-mock parallax-el" data-speed="-0.04" style="width:200px;top:16%;right:5%;animation-delay:-5s;padding:14px;">
+        <div style="font-size:10px;font-weight:700;color:var(--brand-navy);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.08em;">Ingresos Mensuales</div>
+        <div style="font-size:28px;font-weight:800;color:var(--brand-navy);margin-bottom:4px;">$12,450</div>
+        <div style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--brand-cyan);font-weight:600;">
+            <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 7l4-4 4 4"/></svg>
+            +34% vs mes anterior
+        </div>
+    </div>
+    <div class="hero-float-mock parallax-el" data-speed="0.05" style="width:180px;bottom:18%;left:6%;animation-delay:-3s;padding:14px;">
+        <div style="font-size:10px;font-weight:700;color:var(--brand-navy);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.08em;">Automatizaciones</div>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+            <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--ink-500);"><div style="width:6px;height:6px;border-radius:50%;background:#22c55e;"></div>Prospecting activo</div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--ink-500);"><div style="width:6px;height:6px;border-radius:50%;background:#22c55e;"></div>Follow-ups corriendo</div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--ink-500);"><div style="width:6px;height:6px;border-radius:50%;background:#22c55e;"></div>Reportes diarios</div>
+        </div>
+    </div>
+    <div class="hero-float-mock parallax-el" data-speed="-0.03" style="width:190px;bottom:12%;right:6%;animation-delay:-7s;padding:14px;">
+        <div style="font-size:10px;font-weight:700;color:var(--brand-navy);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.08em;">Contenido Programado</div>
+        <div style="display:flex;gap:6px;">
+            <div style="width:40px;height:40px;border-radius:6px;background:linear-gradient(135deg,var(--brand-cyan-light),var(--accent-sage-light));display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:var(--accent-sage);">LUN</div>
+            <div style="width:40px;height:40px;border-radius:6px;background:linear-gradient(135deg,var(--accent-amber-light),#fff3e0);display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:var(--accent-amber);">MIE</div>
+            <div style="width:40px;height:40px;border-radius:6px;background:linear-gradient(135deg,var(--brand-cyan-light),var(--accent-sage-light));display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:var(--accent-sage);">VIE</div>
+        </div>
+        <div style="font-size:9px;color:var(--ink-400);margin-top:6px;">3 posts esta semana</div>
+    </div>
+
+    <!-- Center content -->
+    <div style="position:relative;z-index:5;max-width:780px;">
+        <div class="hero-fade d1">
+            <span class="label" style="margin-bottom:20px;">
+                <span style="width:7px;height:7px;border-radius:50%;background:var(--brand-cyan);display:inline-block;animation:glowPulse 2s ease-in-out infinite alternate;"></span>
+                Sistema completo con IA
+            </span>
+        </div>
+        <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(42px,6vw,80px);color:var(--brand-navy);line-height:1.04;letter-spacing:-0.03em;margin:16px 0 28px;">
+            <div class="hero-text-line"><div class="hero-text-inner">Convierte tu experiencia</div></div>
+            <div class="hero-text-line"><div class="hero-text-inner delay-1">en un negocio premium</div></div>
+            <div class="hero-text-line"><div class="hero-text-inner delay-2" style="background:linear-gradient(135deg,var(--brand-cyan),var(--accent-sage));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">en 12 semanas</div></div>
+        </h1>
+        <div class="hero-fade d2">
+            <p style="font-size:19px;line-height:1.7;color:var(--ink-500);max-width:560px;margin:0 auto 36px;font-weight:400;">
+                Construimos tu sistema completo de ventas, contenido y automatizacion con IA para que reemplaces tu salario con un negocio propio.
+            </p>
+        </div>
+        <div class="hero-fade d3" style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;">
+            <a href="#agendar" class="btn-primary" style="padding:15px 34px;font-size:16px;">
+                <span>Agenda tu llamada gratis</span>
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M8 3l5 5-5 5"/></svg>
+            </a>
+            <a href="#sistema" class="btn-secondary" style="padding:15px 34px;font-size:16px;">Conoce el sistema</a>
+        </div>
+        <div class="hero-fade d4" style="margin-top:40px;">
+            <div style="display:flex;align-items:center;gap:8px;justify-content:center;">
+                <div class="avatar-stack">
+                    <img src="https://placehold.co/64x64/1a3a5c/3bb5d0?text=A" alt="">
+                    <img src="https://placehold.co/64x64/2a7a9e/ffffff?text=B" alt="">
+                    <img src="https://placehold.co/64x64/e8a040/ffffff?text=C" alt="">
+                    <img src="https://placehold.co/64x64/0f2740/3bb5d0?text=D" alt="">
+                </div>
+                <span style="font-size:13px;color:var(--ink-400);font-weight:500;margin-left:4px;">Profesionales ya transformando su carrera</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== MARQUEE ====== -->
+<section style="border-top:1px solid var(--ink-100);border-bottom:1px solid var(--ink-100);padding:20px 0;overflow:hidden;">
+    <div class="marquee-track">
+        <div class="marquee-item">Oferta Premium <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Funnel de Ventas <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Contenido Estrategico <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Automatizacion con IA <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Dashboard de Metricas <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Prospecting Automatizado <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Cierre de Ventas <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Acompanamiento 1:1 <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Oferta Premium <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Funnel de Ventas <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Contenido Estrategico <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Automatizacion con IA <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Dashboard de Metricas <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Prospecting Automatizado <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Cierre de Ventas <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Acompanamiento 1:1 <span class="marquee-dot"></span></div>
+    </div>
+</section>
+
+<!-- ====== STATS ====== -->
+<section style="padding:80px 32px;">
+    <div class="grid-4 stagger-children reveal" style="max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;">
+        <div style="text-align:center;">
+            <div class="stat-number" data-target="12" data-suffix=" sem">0</div>
+            <div style="font-size:13px;color:var(--ink-400);font-weight:500;letter-spacing:0.04em;">Sistema completo listo</div>
+            <div class="stat-bar"><div class="stat-bar-fill" data-width="85%"></div></div>
+        </div>
+        <div style="text-align:center;">
+            <div class="stat-number" data-target="100" data-suffix="%">0</div>
+            <div style="font-size:13px;color:var(--ink-400);font-weight:500;letter-spacing:0.04em;">Personalizado para ti</div>
+            <div class="stat-bar"><div class="stat-bar-fill" data-width="100%"></div></div>
+        </div>
+        <div style="text-align:center;">
+            <div class="stat-number" data-target="1" data-suffix=":1">0</div>
+            <div style="font-size:13px;color:var(--ink-400);font-weight:500;letter-spacing:0.04em;">Acompanamiento directo</div>
+            <div class="stat-bar"><div class="stat-bar-fill" data-width="100%"></div></div>
+        </div>
+        <div style="text-align:center;">
+            <div class="stat-number" data-target="10" data-suffix="x">0</div>
+            <div style="font-size:13px;color:var(--ink-400);font-weight:500;letter-spacing:0.04em;">Menos herramientas sueltas</div>
+            <div class="stat-bar"><div class="stat-bar-fill" data-width="92%"></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== EL SISTEMA ====== -->
+<section id="sistema" style="padding:40px 32px 100px;max-width:1200px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:72px;" class="reveal">
+        <span class="label">El Sistema</span>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(32px,4vw,50px);color:var(--brand-navy);margin:16px 0 12px;letter-spacing:-0.02em;">
+            Construimos <span class="text-highlight">todo el sistema</span> por ti
+        </h2>
+        <p style="font-size:16px;color:var(--ink-500);max-width:500px;margin:0 auto;line-height:1.75;">
+            No mas herramientas sueltas ni estrategias a medias. Un sistema integrado que trabaja por ti.
+        </p>
+    </div>
+
+    <!-- Feature 1: Oferta Premium -->
+    <div class="feature-visual" style="margin-bottom:100px;">
+        <div class="reveal-left">
+            <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;">
+                <div style="width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;" class="icon-cyan">
+                    <svg width="18" height="18" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M9 1L1 5l8 4 8-4-8-4z"/><path d="M1 13l8 4 8-4"/><path d="M1 9l8 4 8-4"/></svg>
+                </div>
+                <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--brand-cyan);">01</span>
+            </div>
+            <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(26px,3vw,36px);color:var(--brand-navy);margin:0 0 16px;letter-spacing:-0.02em;">Tu oferta premium,<br>diferenciada y lista</h3>
+            <p style="font-size:16px;color:var(--ink-500);line-height:1.75;margin:0 0 24px;max-width:440px;">
+                Diseñamos una oferta basada en tu historia y experiencia. Clara, diferenciada y lista para cobrar alto con confianza.
+            </p>
+            <div style="display:flex;gap:20px;">
+                <div style="display:flex;align-items:center;gap:8px;"><svg width="16" height="16" fill="none" stroke="var(--brand-cyan)" stroke-width="2" stroke-linecap="round"><path d="M3 8l4 4 6-6"/></svg><span style="font-size:14px;color:var(--ink-500);font-weight:500;">Propuesta unica</span></div>
+                <div style="display:flex;align-items:center;gap:8px;"><svg width="16" height="16" fill="none" stroke="var(--brand-cyan)" stroke-width="2" stroke-linecap="round"><path d="M3 8l4 4 6-6"/></svg><span style="font-size:14px;color:var(--ink-500);font-weight:500;">Precio premium</span></div>
+            </div>
+        </div>
+        <div class="reveal-rotate">
+            <!-- Mockup: Offer builder UI -->
+            <div class="mockup-browser">
+                <div class="mockup-browser-bar">
+                    <div class="mockup-dot" style="background:#ff5f57;"></div>
+                    <div class="mockup-dot" style="background:#febc2e;"></div>
+                    <div class="mockup-dot" style="background:#28c840;"></div>
+                    <div class="mockup-browser-url">altastudio.com/tu-oferta</div>
+                </div>
+                <div style="padding:24px;background:linear-gradient(180deg,#f8fbff,#fff);">
+                    <div style="display:flex;gap:16px;margin-bottom:20px;">
+                        <div style="flex:1;background:var(--brand-cyan-light);border-radius:8px;padding:16px;">
+                            <div style="font-size:10px;font-weight:700;color:var(--accent-sage);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">Tu Oferta</div>
+                            <div style="font-size:18px;font-weight:800;color:var(--brand-navy);margin-bottom:4px;">Consultoria Premium</div>
+                            <div style="font-size:12px;color:var(--ink-500);">Basada en 15 años de experiencia</div>
+                        </div>
+                        <div style="flex:0.6;background:var(--accent-amber-light);border-radius:8px;padding:16px;">
+                            <div style="font-size:10px;font-weight:700;color:var(--accent-amber);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">Precio</div>
+                            <div style="font-size:24px;font-weight:800;color:var(--brand-navy);">$3,500</div>
+                            <div style="font-size:12px;color:var(--ink-500);">por cliente</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:8px;">
+                        <div style="flex:1;background:var(--ink-50);border-radius:6px;padding:10px;font-size:11px;color:var(--ink-500);"><span style="color:var(--brand-cyan);font-weight:700;">✓</span> Propuesta de valor unica</div>
+                        <div style="flex:1;background:var(--ink-50);border-radius:6px;padding:10px;font-size:11px;color:var(--ink-500);"><span style="color:var(--brand-cyan);font-weight:700;">✓</span> Diferenciacion clara</div>
+                        <div style="flex:1;background:var(--ink-50);border-radius:6px;padding:10px;font-size:11px;color:var(--ink-500);"><span style="color:var(--brand-cyan);font-weight:700;">✓</span> Pricing estrategico</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feature 2: Sistema de Ventas -->
+    <div class="feature-visual reverse" style="margin-bottom:100px;">
+        <div class="reveal-right">
+            <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;">
+                <div style="width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;" class="icon-amber">
+                    <svg width="18" height="18" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M16 9c0 4-3.58 7-7 7s-7-3-7-7"/><circle cx="9" cy="6" r="4"/><path d="M13 4l3 3-3 3"/></svg>
+                </div>
+                <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent-amber);">02</span>
+            </div>
+            <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(26px,3vw,36px);color:var(--brand-navy);margin:0 0 16px;letter-spacing:-0.02em;">Sistema de ventas<br>que convierte</h3>
+            <p style="font-size:16px;color:var(--ink-500);line-height:1.75;margin:0 0 24px;max-width:440px;">
+                Contenido, DMs y llamadas que convierten desconocidos en clientes. Con guiones y manejo de objeciones listos para cerrar.
+            </p>
+            <div style="display:flex;gap:20px;">
+                <div style="display:flex;align-items:center;gap:8px;"><svg width="16" height="16" fill="none" stroke="var(--accent-amber)" stroke-width="2" stroke-linecap="round"><path d="M3 8l4 4 6-6"/></svg><span style="font-size:14px;color:var(--ink-500);font-weight:500;">DMs + Llamadas</span></div>
+                <div style="display:flex;align-items:center;gap:8px;"><svg width="16" height="16" fill="none" stroke="var(--accent-amber)" stroke-width="2" stroke-linecap="round"><path d="M3 8l4 4 6-6"/></svg><span style="font-size:14px;color:var(--ink-500);font-weight:500;">Guiones listos</span></div>
+            </div>
+        </div>
+        <div class="reveal-rotate">
+            <!-- Mockup: Funnel visualization -->
+            <div class="mockup-browser">
+                <div class="mockup-browser-bar">
+                    <div class="mockup-dot" style="background:#ff5f57;"></div>
+                    <div class="mockup-dot" style="background:#febc2e;"></div>
+                    <div class="mockup-dot" style="background:#28c840;"></div>
+                    <div class="mockup-browser-url">altastudio.com/funnel</div>
+                </div>
+                <div style="padding:24px;background:linear-gradient(180deg,#f8fbff,#fff);">
+                    <div style="font-size:11px;font-weight:700;color:var(--brand-navy);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:16px;">Funnel de Conversion</div>
+                    <!-- Funnel steps -->
+                    <div style="display:flex;flex-direction:column;gap:6px;align-items:center;">
+                        <div style="width:100%;background:var(--brand-cyan-light);border-radius:6px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;">
+                            <span style="font-size:12px;font-weight:600;color:var(--brand-navy);">Contenido publicado</span>
+                            <span style="font-size:12px;font-weight:700;color:var(--brand-cyan);">2,400 vistas</span>
+                        </div>
+                        <div style="width:85%;background:var(--accent-amber-light);border-radius:6px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;">
+                            <span style="font-size:12px;font-weight:600;color:var(--brand-navy);">DMs enviados</span>
+                            <span style="font-size:12px;font-weight:700;color:var(--accent-amber);">186 conversaciones</span>
+                        </div>
+                        <div style="width:65%;background:var(--accent-sage-light);border-radius:6px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;">
+                            <span style="font-size:12px;font-weight:600;color:var(--brand-navy);">Llamadas agendadas</span>
+                            <span style="font-size:12px;font-weight:700;color:var(--accent-sage);">42 llamadas</span>
+                        </div>
+                        <div style="width:45%;background:linear-gradient(135deg,var(--brand-navy),var(--brand-navy-deep));border-radius:6px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;">
+                            <span style="font-size:12px;font-weight:600;color:#fff;">Clientes cerrados</span>
+                            <span style="font-size:12px;font-weight:700;color:var(--brand-cyan);">12 ventas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feature 3: Maquina de Contenido -->
+    <div class="feature-visual">
+        <div class="reveal-left">
+            <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;">
+                <div style="width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;" class="icon-sage">
+                    <svg width="18" height="18" fill="none" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="12" height="12" rx="2"/><path d="M3 9h12"/><path d="M9 3v12"/></svg>
+                </div>
+                <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent-sage);">03</span>
+            </div>
+            <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(26px,3vw,36px);color:var(--brand-navy);margin:0 0 16px;letter-spacing:-0.02em;">Maquina de contenido<br>que te posiciona</h3>
+            <p style="font-size:16px;color:var(--ink-500);line-height:1.75;margin:0 0 24px;max-width:440px;">
+                Te posiciona como referente en tu industria sin vivir pegado a las redes. Contenido estrategico que atrae clientes correctos.
+            </p>
+            <div style="display:flex;gap:20px;">
+                <div style="display:flex;align-items:center;gap:8px;"><svg width="16" height="16" fill="none" stroke="var(--accent-sage)" stroke-width="2" stroke-linecap="round"><path d="M3 8l4 4 6-6"/></svg><span style="font-size:14px;color:var(--ink-500);font-weight:500;">Sin vivir en redes</span></div>
+                <div style="display:flex;align-items:center;gap:8px;"><svg width="16" height="16" fill="none" stroke="var(--accent-sage)" stroke-width="2" stroke-linecap="round"><path d="M3 8l4 4 6-6"/></svg><span style="font-size:14px;color:var(--ink-500);font-weight:500;">Posicionamiento real</span></div>
+            </div>
+        </div>
+        <div class="reveal-rotate">
+            <!-- Mockup: Content calendar -->
+            <div class="mockup-browser">
+                <div class="mockup-browser-bar">
+                    <div class="mockup-dot" style="background:#ff5f57;"></div>
+                    <div class="mockup-dot" style="background:#febc2e;"></div>
+                    <div class="mockup-dot" style="background:#28c840;"></div>
+                    <div class="mockup-browser-url">altastudio.com/contenido</div>
+                </div>
+                <div style="padding:24px;background:linear-gradient(180deg,#f8fbff,#fff);">
+                    <div style="font-size:11px;font-weight:700;color:var(--brand-navy);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:16px;">Calendario de Contenido — Marzo 2026</div>
+                    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;">
+                        <div style="background:var(--brand-cyan-light);border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;font-weight:700;color:var(--accent-sage);">LUN</div><div style="font-size:8px;color:var(--ink-400);margin-top:2px;">Carrusel</div></div>
+                        <div style="background:var(--ink-50);border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;font-weight:700;color:var(--ink-400);">MAR</div><div style="font-size:8px;color:var(--ink-300);margin-top:2px;">—</div></div>
+                        <div style="background:var(--accent-amber-light);border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;font-weight:700;color:var(--accent-amber);">MIE</div><div style="font-size:8px;color:var(--ink-400);margin-top:2px;">Video</div></div>
+                        <div style="background:var(--ink-50);border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;font-weight:700;color:var(--ink-400);">JUE</div><div style="font-size:8px;color:var(--ink-300);margin-top:2px;">—</div></div>
+                        <div style="background:var(--accent-sage-light);border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;font-weight:700;color:var(--accent-sage);">VIE</div><div style="font-size:8px;color:var(--ink-400);margin-top:2px;">Historia</div></div>
+                        <div style="background:var(--accent-sage-light);border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;font-weight:700;color:var(--accent-sage);">LUN</div><div style="font-size:8px;color:var(--ink-400);margin-top:2px;">Reel</div></div>
+                        <div style="background:var(--ink-50);border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;font-weight:700;color:var(--ink-400);">MAR</div><div style="font-size:8px;color:var(--ink-300);margin-top:2px;">—</div></div>
+                        <div style="background:var(--brand-cyan-light);border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;font-weight:700;color:var(--accent-sage);">MIE</div><div style="font-size:8px;color:var(--ink-400);margin-top:2px;">Post</div></div>
+                        <div style="background:var(--ink-50);border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;font-weight:700;color:var(--ink-400);">JUE</div><div style="font-size:8px;color:var(--ink-300);margin-top:2px;">—</div></div>
+                        <div style="background:var(--accent-amber-light);border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;font-weight:700;color:var(--accent-amber);">VIE</div><div style="font-size:8px;color:var(--ink-400);margin-top:2px;">Live</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== IA + AUTOMATIZACION (Dark) ====== -->
+<section class="section-wave" style="background:var(--brand-navy-deep);padding:120px 32px;position:relative;">
+    <div style="max-width:1200px;margin:0 auto;">
+        <div style="text-align:center;margin-bottom:64px;" class="reveal">
+            <span class="label" style="background:rgba(59,181,208,0.1);color:var(--brand-cyan);">Potenciado con IA</span>
+            <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(32px,4vw,50px);color:#fff;margin:16px 0 12px;letter-spacing:-0.02em;">
+                El sistema trabaja<br>aunque tu no estes
+            </h2>
+            <p style="font-size:16px;color:rgba(255,255,255,0.5);max-width:460px;margin:0 auto;line-height:1.75;">Automatizaciones inteligentes y dashboards claros.</p>
+        </div>
+
+        <!-- Full dashboard mockup -->
+        <div class="reveal-scale" style="margin-bottom:48px;">
+            <div class="mockup-dashboard" id="dashboardMockup">
+                <div style="display:flex;min-height:340px;">
+                    <div class="mockup-sidebar">
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;padding:4px;">
+                            <div style="width:24px;height:24px;border-radius:6px;background:var(--brand-cyan);display:flex;align-items:center;justify-content:center;">
+                                <svg width="12" height="12" fill="none" stroke="#fff" stroke-width="2"><path d="M2 4l4 3 4-3"/></svg>
+                            </div>
+                            <span style="font-size:12px;font-weight:700;color:#fff;">Alta Studio</span>
+                        </div>
+                        <div class="mockup-sidebar-item active"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="10" height="10" rx="2"/></svg>Dashboard</div>
+                        <div class="mockup-sidebar-item"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 3h10M1 6h6M1 9h8"/></svg>Pipeline</div>
+                        <div class="mockup-sidebar-item"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="5"/></svg>Contenido</div>
+                        <div class="mockup-sidebar-item"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 1v10M1 6h10"/></svg>Automatizaciones</div>
+                        <div class="mockup-sidebar-item"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 9V3l5 3 5-3v6"/></svg>Reportes</div>
+                    </div>
+                    <div class="mockup-content">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+                            <div style="font-size:14px;font-weight:700;color:#fff;">Dashboard General</div>
+                            <div style="font-size:10px;color:rgba(255,255,255,0.4);background:rgba(255,255,255,0.05);padding:4px 10px;border-radius:4px;">Marzo 2026</div>
+                        </div>
+                        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;">
+                            <div class="mockup-metric-card">
+                                <div style="font-size:9px;color:rgba(255,255,255,0.4);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">Leads</div>
+                                <div style="font-size:22px;font-weight:800;color:#fff;margin:4px 0 2px;">142</div>
+                                <div style="font-size:9px;color:var(--brand-cyan);font-weight:600;">+23%</div>
+                            </div>
+                            <div class="mockup-metric-card">
+                                <div style="font-size:9px;color:rgba(255,255,255,0.4);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">Llamadas</div>
+                                <div style="font-size:22px;font-weight:800;color:#fff;margin:4px 0 2px;">38</div>
+                                <div style="font-size:9px;color:var(--brand-cyan);font-weight:600;">+18%</div>
+                            </div>
+                            <div class="mockup-metric-card">
+                                <div style="font-size:9px;color:rgba(255,255,255,0.4);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">Ventas</div>
+                                <div style="font-size:22px;font-weight:800;color:#fff;margin:4px 0 2px;">12</div>
+                                <div style="font-size:9px;color:var(--brand-cyan);font-weight:600;">+34%</div>
+                            </div>
+                            <div class="mockup-metric-card">
+                                <div style="font-size:9px;color:rgba(255,255,255,0.4);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">Cashflow</div>
+                                <div style="font-size:22px;font-weight:800;color:#fff;margin:4px 0 2px;">$42K</div>
+                                <div style="font-size:9px;color:var(--brand-cyan);font-weight:600;">+41%</div>
+                            </div>
+                        </div>
+                        <!-- Chart bars -->
+                        <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);border-radius:8px;padding:16px;">
+                            <div style="font-size:10px;color:rgba(255,255,255,0.4);font-weight:600;margin-bottom:12px;">INGRESOS SEMANALES</div>
+                            <div style="display:flex;align-items:flex-end;gap:6px;height:80px;" id="chartBars">
+                                <div class="mockup-chart-bar" style="flex:1;height:30%;border-radius:3px 3px 0 0;"></div>
+                                <div class="mockup-chart-bar" style="flex:1;height:45%;border-radius:3px 3px 0 0;"></div>
+                                <div class="mockup-chart-bar" style="flex:1;height:35%;border-radius:3px 3px 0 0;"></div>
+                                <div class="mockup-chart-bar" style="flex:1;height:60%;border-radius:3px 3px 0 0;"></div>
+                                <div class="mockup-chart-bar" style="flex:1;height:55%;border-radius:3px 3px 0 0;"></div>
+                                <div class="mockup-chart-bar" style="flex:1;height:70%;border-radius:3px 3px 0 0;"></div>
+                                <div class="mockup-chart-bar" style="flex:1;height:65%;border-radius:3px 3px 0 0;"></div>
+                                <div class="mockup-chart-bar active" style="flex:1;height:85%;border-radius:3px 3px 0 0;"></div>
+                                <div class="mockup-chart-bar active" style="flex:1;height:78%;border-radius:3px 3px 0 0;"></div>
+                                <div class="mockup-chart-bar active" style="flex:1;height:92%;border-radius:3px 3px 0 0;"></div>
+                                <div class="mockup-chart-bar active" style="flex:1;height:88%;border-radius:3px 3px 0 0;"></div>
+                                <div class="mockup-chart-bar active" style="flex:1;height:100%;border-radius:3px 3px 0 0;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-3 stagger-children reveal" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+            <div class="card-dark tilt-card" style="padding:28px;">
+                <div style="width:40px;height:40px;border-radius:10px;background:rgba(59,181,208,0.12);display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
+                    <svg width="18" height="18" fill="none" stroke="var(--brand-cyan)" stroke-width="1.5"><path d="M4 5h10M4 9h6M4 13h8"/></svg>
+                </div>
+                <h3 style="font-size:17px;font-weight:700;color:#fff;margin:0 0 8px;">Prospecting con IA</h3>
+                <p style="font-size:14px;color:rgba(255,255,255,0.4);line-height:1.7;margin:0;">Identifica y contacta prospectos ideales automaticamente.</p>
+            </div>
+            <div class="card-dark tilt-card" style="padding:28px;">
+                <div style="width:40px;height:40px;border-radius:10px;background:rgba(232,160,64,0.12);display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
+                    <svg width="18" height="18" fill="none" stroke="var(--accent-amber)" stroke-width="1.5"><rect x="3" y="3" width="12" height="12" rx="2"/><path d="M7 9l2 2 3-3"/></svg>
+                </div>
+                <h3 style="font-size:17px;font-weight:700;color:#fff;margin:0 0 8px;">Follow-ups Automaticos</h3>
+                <p style="font-size:14px;color:rgba(255,255,255,0.4);line-height:1.7;margin:0;">Secuencias que nutren leads y reactivan contactos dormidos.</p>
+            </div>
+            <div class="card-dark tilt-card" style="padding:28px;">
+                <div style="width:40px;height:40px;border-radius:10px;background:rgba(42,122,158,0.15);display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
+                    <svg width="18" height="18" fill="none" stroke="var(--accent-sage)" stroke-width="1.5"><path d="M3 13V5a2 2 0 012-2h8a2 2 0 012 2v8"/><path d="M3 13h12"/><path d="M7 10V7"/><path d="M9 10V5"/><path d="M11 10V8"/></svg>
+                </div>
+                <h3 style="font-size:17px;font-weight:700;color:#fff;margin:0 0 8px;">Dashboards de Metricas</h3>
+                <p style="font-size:14px;color:rgba(255,255,255,0.4);line-height:1.7;margin:0;">Leads &rarr; Llamadas &rarr; Ventas &rarr; Cashflow. Todo claro.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== PROCESO ====== -->
+<section id="proceso" style="padding:120px 32px;max-width:1200px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:80px;" class="reveal">
+        <span class="label">Como Funciona</span>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(32px,4vw,50px);color:var(--brand-navy);margin:16px 0 12px;letter-spacing:-0.02em;">
+            De experto a negocio<br>en <span class="text-highlight">4 pasos claros</span>
+        </h2>
+        <p style="font-size:16px;color:var(--ink-500);max-width:460px;margin:0 auto;line-height:1.75;">Un camino de 12-14 semanas. Sin adivinar, sin improvisar.</p>
+    </div>
+    <div id="processGrid" class="grid-4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:48px;position:relative;">
+        <div class="process-line"><div class="process-line-fill" id="processLineFill"></div></div>
+        <div class="process-step reveal" style="text-align:center;" data-step="1">
+            <div class="process-step-circle">1</div>
+            <h3 style="font-size:16px;font-weight:700;color:var(--brand-navy);margin:0 0 8px;">Diagnostico</h3>
+            <p style="font-size:14px;color:var(--ink-400);line-height:1.7;margin:0;">Analizamos tu experiencia y mercado para diseñar tu oferta premium.</p>
+        </div>
+        <div class="process-step reveal" style="text-align:center;" data-step="2">
+            <div class="process-step-circle">2</div>
+            <h3 style="font-size:16px;font-weight:700;color:var(--brand-navy);margin:0 0 8px;">Construccion</h3>
+            <p style="font-size:14px;color:var(--ink-400);line-height:1.7;margin:0;">Armamos tu funnel: contenido, mensajes y estrategia de cierre.</p>
+        </div>
+        <div class="process-step reveal" style="text-align:center;" data-step="3">
+            <div class="process-step-circle">3</div>
+            <h3 style="font-size:16px;font-weight:700;color:var(--brand-navy);margin:0 0 8px;">Automatizacion</h3>
+            <p style="font-size:14px;color:var(--ink-400);line-height:1.7;margin:0;">Implementamos IA para prospecting, follow-ups y reportes.</p>
+        </div>
+        <div class="process-step reveal" style="text-align:center;" data-step="4">
+            <div class="process-step-circle">4</div>
+            <h3 style="font-size:16px;font-weight:700;color:var(--brand-navy);margin:0 0 8px;">Facturacion</h3>
+            <p style="font-size:14px;color:var(--ink-400);line-height:1.7;margin:0;">Tu sistema genera clientes, ingresos y libertad.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ====== ENTREGABLES ====== -->
+<section id="entregables" class="section-wave" style="padding:120px 32px;background:var(--warm);position:relative;">
+    <div style="max-width:1200px;margin:0 auto;">
+        <div class="feature-visual" style="gap:80px;">
+            <div class="reveal-left">
+                <span class="label" style="background:#fff;">Entregables</span>
+                <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(32px,4vw,50px);color:var(--brand-navy);margin:16px 0 16px;letter-spacing:-0.02em;line-height:1.1;">
+                    Lo que recibes,<br>concreto y funcional
+                </h2>
+                <p style="font-size:16px;color:var(--ink-500);line-height:1.75;margin:0 0 32px;max-width:440px;">No ideas vagas ni cursos genericos. Entregables que generan resultados desde el dia uno.</p>
+                <div style="display:flex;flex-direction:column;gap:0;">
+                    <div style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--ink-100);"><div style="width:22px;height:22px;border-radius:50%;background:var(--brand-cyan-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="11" height="11" fill="none" stroke="var(--brand-cyan)" stroke-width="2.5" stroke-linecap="round"><path d="M2 5.5l2.5 2.5 4.5-4.5"/></svg></div><span style="font-size:15px;color:var(--brand-navy);font-weight:500;">Tu oferta premium, clara y diferenciada</span></div>
+                    <div style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--ink-100);"><div style="width:22px;height:22px;border-radius:50%;background:var(--brand-cyan-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="11" height="11" fill="none" stroke="var(--brand-cyan)" stroke-width="2.5" stroke-linecap="round"><path d="M2 5.5l2.5 2.5 4.5-4.5"/></svg></div><span style="font-size:15px;color:var(--brand-navy);font-weight:500;">Funnel completo: contenido &rarr; llamada &rarr; cliente</span></div>
+                    <div style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--ink-100);"><div style="width:22px;height:22px;border-radius:50%;background:var(--brand-cyan-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="11" height="11" fill="none" stroke="var(--brand-cyan)" stroke-width="2.5" stroke-linecap="round"><path d="M2 5.5l2.5 2.5 4.5-4.5"/></svg></div><span style="font-size:15px;color:var(--brand-navy);font-weight:500;">Guiones de ventas y manejo de objeciones</span></div>
+                    <div style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--ink-100);"><div style="width:22px;height:22px;border-radius:50%;background:var(--brand-cyan-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="11" height="11" fill="none" stroke="var(--brand-cyan)" stroke-width="2.5" stroke-linecap="round"><path d="M2 5.5l2.5 2.5 4.5-4.5"/></svg></div><span style="font-size:15px;color:var(--brand-navy);font-weight:500;">Campañas para reactivar contactos dormidos</span></div>
+                    <div style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--ink-100);"><div style="width:22px;height:22px;border-radius:50%;background:var(--brand-cyan-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="11" height="11" fill="none" stroke="var(--brand-cyan)" stroke-width="2.5" stroke-linecap="round"><path d="M2 5.5l2.5 2.5 4.5-4.5"/></svg></div><span style="font-size:15px;color:var(--brand-navy);font-weight:500;">Todo organizado en Notion + automatizaciones</span></div>
+                    <div style="display:flex;align-items:center;gap:12px;padding:14px 0;"><div style="width:22px;height:22px;border-radius:50%;background:var(--brand-cyan-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="11" height="11" fill="none" stroke="var(--brand-cyan)" stroke-width="2.5" stroke-linecap="round"><path d="M2 5.5l2.5 2.5 4.5-4.5"/></svg></div><span style="font-size:15px;color:var(--brand-navy);font-weight:500;">Acompañamiento 1:1 durante todo el proceso</span></div>
+                </div>
+            </div>
+            <div class="reveal-clip">
+                <!-- Mockup: Notion workspace -->
+                <div class="mockup-browser" style="box-shadow:0 20px 60px rgba(15,39,64,0.14);">
+                    <div class="mockup-browser-bar">
+                        <div class="mockup-dot" style="background:#ff5f57;"></div>
+                        <div class="mockup-dot" style="background:#febc2e;"></div>
+                        <div class="mockup-dot" style="background:#28c840;"></div>
+                        <div class="mockup-browser-url">notion.so/alta-studio-workspace</div>
+                    </div>
+                    <div style="padding:24px;background:#fff;min-height:420px;">
+                        <div style="font-size:20px;font-weight:800;color:var(--brand-navy);margin-bottom:4px;">🚀 Tu Sistema Alta Studio</div>
+                        <div style="font-size:12px;color:var(--ink-400);margin-bottom:20px;">Workspace completo — Todo en un solo lugar</div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+                            <div style="background:var(--brand-cyan-light);border-radius:8px;padding:14px;">
+                                <div style="font-size:10px;font-weight:700;color:var(--accent-sage);margin-bottom:4px;">📋 OFERTA</div>
+                                <div style="font-size:13px;font-weight:600;color:var(--brand-navy);">Consultoria Premium</div>
+                                <div style="margin-top:6px;display:flex;gap:4px;"><span style="background:var(--brand-cyan);color:#fff;padding:2px 6px;border-radius:3px;font-size:8px;font-weight:700;">ACTIVA</span></div>
+                            </div>
+                            <div style="background:var(--accent-amber-light);border-radius:8px;padding:14px;">
+                                <div style="font-size:10px;font-weight:700;color:var(--accent-amber);margin-bottom:4px;">📊 PIPELINE</div>
+                                <div style="font-size:13px;font-weight:600;color:var(--brand-navy);">42 leads activos</div>
+                                <div style="margin-top:6px;display:flex;gap:4px;"><span style="background:var(--accent-amber);color:#fff;padding:2px 6px;border-radius:3px;font-size:8px;font-weight:700;">EN CURSO</span></div>
+                            </div>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                            <div style="background:var(--accent-sage-light);border-radius:8px;padding:14px;">
+                                <div style="font-size:10px;font-weight:700;color:var(--accent-sage);margin-bottom:4px;">🤖 AUTOMATIZACIONES</div>
+                                <div style="font-size:13px;font-weight:600;color:var(--brand-navy);">5 flujos activos</div>
+                                <div style="margin-top:6px;display:flex;gap:4px;"><span style="background:#22c55e;color:#fff;padding:2px 6px;border-radius:3px;font-size:8px;font-weight:700;">RUNNING</span></div>
+                            </div>
+                            <div style="background:var(--ink-50);border-radius:8px;padding:14px;">
+                                <div style="font-size:10px;font-weight:700;color:var(--ink-500);margin-bottom:4px;">📅 CONTENIDO</div>
+                                <div style="font-size:13px;font-weight:600;color:var(--brand-navy);">12 posts programados</div>
+                                <div style="margin-top:6px;display:flex;gap:4px;"><span style="background:var(--brand-navy);color:#fff;padding:2px 6px;border-radius:3px;font-size:8px;font-weight:700;">SEMANA 8</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== RESULTADOS ====== -->
+<section id="resultados" style="padding:120px 32px;max-width:1200px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:48px;" class="reveal">
+        <span class="label">Resultados</span>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(32px,4vw,50px);color:var(--brand-navy);margin:16px 0 12px;letter-spacing:-0.02em;">
+            Lo que dicen quienes<br>ya lo hicieron
+        </h2>
+        <p style="font-size:16px;color:var(--ink-400);max-width:480px;margin:0 auto;line-height:1.7;">
+            Historias reales de profesionales que transformaron su negocio con nuestro sistema.
+        </p>
+    </div>
+
+    <div class="testimonials-columns-wrap">
+        <!-- Column 1 (always visible) -->
+        <div class="testimonials-column" style="--scroll-duration:18s;">
+            <div class="testimonials-column-inner">
+                <!-- Set A -->
+                <div class="testimonial-card">
+                    <p style="font-size:15px;color:var(--ink-500);line-height:1.7;margin:0 0 16px;">"En 10 semanas pasé de dar consultorías a $50/hora a cerrar clientes de $3,000. El sistema funciona solo."</p>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Carlos M." style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+                        <div><div style="font-size:14px;font-weight:600;color:var(--brand-navy);line-height:1.3;">Carlos M.</div><div style="font-size:12px;color:var(--ink-400);line-height:1.3;">Consultor de Negocios</div></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p style="font-size:15px;color:var(--ink-500);line-height:1.7;margin:0 0 16px;">"Las automatizaciones me ahorran 15 horas semanales. El dashboard me muestra exactamente qué pasa con mis leads."</p>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Miguel G." style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+                        <div><div style="font-size:14px;font-weight:600;color:var(--brand-navy);line-height:1.3;">Miguel G.</div><div style="font-size:12px;color:var(--ink-400);line-height:1.3;">Especialista en Finanzas</div></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p style="font-size:15px;color:var(--ink-500);line-height:1.7;margin:0 0 16px;">"El equipo de soporte es excepcional. Nos guiaron en cada paso de la implementación y seguimos recibiendo apoyo."</p>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Valentina R." style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+                        <div><div style="font-size:14px;font-weight:600;color:var(--brand-navy);line-height:1.3;">Valentina R.</div><div style="font-size:12px;color:var(--ink-400);line-height:1.3;">Directora de Operaciones</div></div>
+                    </div>
+                </div>
+                <!-- Set B (duplicate for seamless loop) -->
+                <div class="testimonial-card">
+                    <p style="font-size:15px;color:var(--ink-500);line-height:1.7;margin:0 0 16px;">"En 10 semanas pasé de dar consultorías a $50/hora a cerrar clientes de $3,000. El sistema funciona solo."</p>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Carlos M." style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+                        <div><div style="font-size:14px;font-weight:600;color:var(--brand-navy);line-height:1.3;">Carlos M.</div><div style="font-size:12px;color:var(--ink-400);line-height:1.3;">Consultor de Negocios</div></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p style="font-size:15px;color:var(--ink-500);line-height:1.7;margin:0 0 16px;">"Las automatizaciones me ahorran 15 horas semanales. El dashboard me muestra exactamente qué pasa con mis leads."</p>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Miguel G." style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+                        <div><div style="font-size:14px;font-weight:600;color:var(--brand-navy);line-height:1.3;">Miguel G.</div><div style="font-size:12px;color:var(--ink-400);line-height:1.3;">Especialista en Finanzas</div></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p style="font-size:15px;color:var(--ink-500);line-height:1.7;margin:0 0 16px;">"El equipo de soporte es excepcional. Nos guiaron en cada paso de la implementación y seguimos recibiendo apoyo."</p>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Valentina R." style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+                        <div><div style="font-size:14px;font-weight:600;color:var(--brand-navy);line-height:1.3;">Valentina R.</div><div style="font-size:12px;color:var(--ink-400);line-height:1.3;">Directora de Operaciones</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Column 2 (hidden on mobile) -->
+        <div class="testimonials-column testimonials-col-2" style="--scroll-duration:22s;">
+            <div class="testimonials-column-inner">
+                <!-- Set A -->
+                <div class="testimonial-card">
+                    <p style="font-size:15px;color:var(--ink-500);line-height:1.7;margin:0 0 16px;">"No tuve que aprender marketing. Ellos construyeron todo. Solo apliqué los guiones y empecé a cerrar."</p>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Laura R." style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+                        <div><div style="font-size:14px;font-weight:600;color:var(--brand-navy);line-height:1.3;">Laura R.</div><div style="font-size:12px;color:var(--ink-400);line-height:1.3;">Coach Ejecutiva</div></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p style="font-size:15px;color:var(--ink-500);line-height:1.7;margin:0 0 16px;">"La implementación fue rápida y fluida. Superó nuestras expectativas y mejoró el rendimiento general del negocio."</p>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="Aliza K." style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+                        <div><div style="font-size:14px;font-weight:600;color:var(--brand-navy);line-height:1.3;">Aliza K.</div><div style="font-size:12px;color:var(--ink-400);line-height:1.3;">Analista de Negocios</div></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p style="font-size:15px;color:var(--ink-500);line-height:1.7;margin:0 0 16px;">"Nuestras funciones de negocio mejoraron con un diseño intuitivo y feedback positivo de los clientes."</p>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="https://randomuser.me/api/portraits/men/52.jpg" alt="Farhan S." style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+                        <div><div style="font-size:14px;font-weight:600;color:var(--brand-navy);line-height:1.3;">Farhan S.</div><div style="font-size:12px;color:var(--ink-400);line-height:1.3;">Director de Marketing</div></div>
+                    </div>
+                </div>
+                <!-- Set B (duplicate) -->
+                <div class="testimonial-card">
+                    <p style="font-size:15px;color:var(--ink-500);line-height:1.7;margin:0 0 16px;">"No tuve que aprender marketing. Ellos construyeron todo. Solo apliqué los guiones y empecé a cerrar."</p>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Laura R." style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+                        <div><div style="font-size:14px;font-weight:600;color:var(--brand-navy);line-height:1.3;">Laura R.</div><div style="font-size:12px;color:var(--ink-400);line-height:1.3;">Coach Ejecutiva</div></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p style="font-size:15px;color:var(--ink-500);line-height:1.7;margin:0 0 16px;">"La implementación fue rápida y fluida. Superó nuestras expectativas y mejoró el rendimiento general del negocio."</p>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="Aliza K." style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+                        <div><div style="font-size:14px;font-weight:600;color:var(--brand-navy);line-height:1.3;">Aliza K.</div><div style="font-size:12px;color:var(--ink-400);line-height:1.3;">Analista de Negocios</div></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p style="font-size:15px;color:var(--ink-500);line-height:1.7;margin:0 0 16px;">"Nuestras funciones de negocio mejoraron con un diseño intuitivo y feedback positivo de los clientes."</p>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="https://randomuser.me/api/portraits/men/52.jpg" alt="Farhan S." style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+                        <div><div style="font-size:14px;font-weight:600;color:var(--brand-navy);line-height:1.3;">Farhan S.</div><div style="font-size:12px;color:var(--ink-400);line-height:1.3;">Director de Marketing</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Column 3 (hidden on tablet & mobile) -->
+        <div class="testimonials-column testimonials-col-3" style="--scroll-duration:16s;">
+            <div class="testimonials-column-inner">
+                <!-- Set A -->
+                <div class="testimonial-card">
+                    <p style="font-size:15px;color:var(--ink-500);line-height:1.7;margin:0 0 16px;">"Entregaron una solución que superó expectativas, entendiendo nuestras necesidades y potenciando nuestras operaciones."</p>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="https://randomuser.me/api/portraits/women/28.jpg" alt="Sana S." style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+                        <div><div style="font-size:14px;font-weight:600;color:var(--brand-navy);line-height:1.3;">Sana S.</div><div style="font-size:12px;color:var(--ink-400);line-height:1.3;">Gerente de Ventas</div></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p style="font-size:15px;color:var(--ink-500);line-height:1.7;margin:0 0 16px;">"Con este sistema, nuestra presencia online y conversiones mejoraron significativamente."</p>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="Hassan A." style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+                        <div><div style="font-size:14px;font-weight:600;color:var(--brand-navy);line-height:1.3;">Hassan A.</div><div style="font-size:12px;color:var(--ink-400);line-height:1.3;">E-commerce Manager</div></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p style="font-size:15px;color:var(--ink-500);line-height:1.7;margin:0 0 16px;">"Sus funciones robustas y soporte rápido transformaron nuestro flujo de trabajo, haciéndonos mucho más eficientes."</p>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="https://randomuser.me/api/portraits/women/50.jpg" alt="Zainab H." style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+                        <div><div style="font-size:14px;font-weight:600;color:var(--brand-navy);line-height:1.3;">Zainab H.</div><div style="font-size:12px;color:var(--ink-400);line-height:1.3;">Project Manager</div></div>
+                    </div>
+                </div>
+                <!-- Set B (duplicate) -->
+                <div class="testimonial-card">
+                    <p style="font-size:15px;color:var(--ink-500);line-height:1.7;margin:0 0 16px;">"Entregaron una solución que superó expectativas, entendiendo nuestras necesidades y potenciando nuestras operaciones."</p>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="https://randomuser.me/api/portraits/women/28.jpg" alt="Sana S." style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+                        <div><div style="font-size:14px;font-weight:600;color:var(--brand-navy);line-height:1.3;">Sana S.</div><div style="font-size:12px;color:var(--ink-400);line-height:1.3;">Gerente de Ventas</div></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p style="font-size:15px;color:var(--ink-500);line-height:1.7;margin:0 0 16px;">"Con este sistema, nuestra presencia online y conversiones mejoraron significativamente."</p>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="Hassan A." style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+                        <div><div style="font-size:14px;font-weight:600;color:var(--brand-navy);line-height:1.3;">Hassan A.</div><div style="font-size:12px;color:var(--ink-400);line-height:1.3;">E-commerce Manager</div></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p style="font-size:15px;color:var(--ink-500);line-height:1.7;margin:0 0 16px;">"Sus funciones robustas y soporte rápido transformaron nuestro flujo de trabajo, haciéndonos mucho más eficientes."</p>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="https://randomuser.me/api/portraits/women/50.jpg" alt="Zainab H." style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+                        <div><div style="font-size:14px;font-weight:600;color:var(--brand-navy);line-height:1.3;">Zainab H.</div><div style="font-size:12px;color:var(--ink-400);line-height:1.3;">Project Manager</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== POR QUE NOSOTROS ====== -->
+<section class="section-wave" style="padding:120px 32px;background:var(--warm);position:relative;">
+    <div style="max-width:1200px;margin:0 auto;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px;flex-wrap:wrap;gap:24px;">
+            <div class="reveal-left">
+                <span class="label" style="background:#fff;">Por Que Nosotros</span>
+                <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(32px,4vw,50px);color:var(--brand-navy);margin:16px 0 0;letter-spacing:-0.02em;line-height:1.1;">Lo que nos hace<br>diferentes</h2>
+            </div>
+            <p class="reveal-right" style="font-size:16px;color:var(--ink-500);max-width:380px;line-height:1.75;margin:0;">No somos un curso ni una agencia generica. Construimos tu sistema de negocio completo.</p>
+        </div>
+        <div class="grid-3 stagger-children reveal" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+            <div class="card tilt-card" style="padding:32px 28px;background:#fff;"><div style="width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;" class="icon-cyan"><svg width="18" height="18" fill="none" stroke-width="1.5"><path d="M9 1C4.58 1 1 4.58 1 9s3.58 8 8 8 8-3.58 8-8S13.42 1 9 1z"/><path d="M6 9l2 2 4-4"/></svg></div><h3 style="font-size:17px;font-weight:700;color:var(--brand-navy);margin:0 0 8px;">100% Personalizado</h3><p style="font-size:14px;color:var(--ink-400);line-height:1.7;margin:0;">Tu oferta, tu sistema, tu marca. Nada generico.</p></div>
+            <div class="card tilt-card" style="padding:32px 28px;background:#fff;"><div style="width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;" class="icon-sage"><svg width="18" height="18" fill="none" stroke-width="1.5"><path d="M10 13l4-4-4-4M5 13l4-4-4-4"/></svg></div><h3 style="font-size:17px;font-weight:700;color:var(--brand-navy);margin:0 0 8px;">IA Integrada</h3><p style="font-size:14px;color:var(--ink-400);line-height:1.7;margin:0;">Automatizaciones 24/7 para que no dependas de tu tiempo.</p></div>
+            <div class="card tilt-card" style="padding:32px 28px;background:#fff;"><div style="width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;" class="icon-amber"><svg width="18" height="18" fill="none" stroke-width="1.5"><path d="M13 15v-1a3 3 0 00-3-3H5a3 3 0 00-3 3v1"/><circle cx="7.5" cy="6" r="3"/><path d="M17 15v-1a3 3 0 00-2.25-2.9"/></svg></div><h3 style="font-size:17px;font-weight:700;color:var(--brand-navy);margin:0 0 8px;">Acompanamiento Real</h3><p style="font-size:14px;color:var(--ink-400);line-height:1.7;margin:0;">Soporte 1:1 directo para cada decision.</p></div>
+            <div class="card tilt-card" style="padding:32px 28px;background:#fff;"><div style="width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;" class="icon-navy"><svg width="18" height="18" fill="none" stroke-width="1.5"><path d="M3 15V5a2 2 0 012-2h8a2 2 0 012 2v10"/><path d="M3 15h12"/><path d="M7 11V8"/><path d="M9 11V6"/><path d="M11 11V9"/></svg></div><h3 style="font-size:17px;font-weight:700;color:var(--brand-navy);margin:0 0 8px;">Resultados Medibles</h3><p style="font-size:14px;color:var(--ink-400);line-height:1.7;margin:0;">Dashboards: Leads &rarr; Ventas &rarr; Cashflow.</p></div>
+            <div class="card tilt-card" style="padding:32px 28px;background:#fff;"><div style="width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;" class="icon-cyan"><svg width="18" height="18" fill="none" stroke-width="1.5"><circle cx="9" cy="9" r="7"/><path d="M9 5v4l3 3"/></svg></div><h3 style="font-size:17px;font-weight:700;color:var(--brand-navy);margin:0 0 8px;">12-14 Semanas</h3><p style="font-size:14px;color:var(--ink-400);line-height:1.7;margin:0;">Timeline claro. Plan ejecutable paso a paso.</p></div>
+            <div class="card tilt-card" style="padding:32px 28px;background:#fff;"><div style="width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;" class="icon-sage"><svg width="18" height="18" fill="none" stroke-width="1.5"><path d="M16 8.08V9a7 7 0 11-4.15-6.4"/><path d="M16 3L9 10.01l-2-2"/></svg></div><h3 style="font-size:17px;font-weight:700;color:var(--brand-navy);margin:0 0 8px;">Sistema, No Curso</h3><p style="font-size:14px;color:var(--ink-400);line-height:1.7;margin:0;">Construimos contigo un sistema que genera ingresos.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== FAQ ====== -->
+<section id="faq" style="padding:120px 32px;">
+    <div style="max-width:720px;margin:0 auto;">
+        <div style="text-align:center;margin-bottom:56px;" class="reveal">
+            <span class="label">FAQ</span>
+            <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(32px,4vw,50px);color:var(--brand-navy);margin:16px 0 0;letter-spacing:-0.02em;">Preguntas frecuentes</h2>
+        </div>
+        <div class="reveal">
+            <div class="faq-item"><button class="faq-header" onclick="toggleFaq(this)"><span style="font-size:16px;font-weight:500;color:var(--brand-navy);">¿Para quien es este programa?</span><span class="faq-icon"><svg width="12" height="12" fill="none" stroke="var(--brand-navy)" stroke-width="1.5" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-content"><p style="font-size:15px;color:var(--ink-500);line-height:1.75;margin:0;">Para profesionales y expertos que tienen conocimiento valioso y quieren convertirlo en un negocio premium.</p></div></div>
+            <div class="faq-item"><button class="faq-header" onclick="toggleFaq(this)"><span style="font-size:16px;font-weight:500;color:var(--brand-navy);">¿Cuanto tiempo toma ver resultados?</span><span class="faq-icon"><svg width="12" height="12" fill="none" stroke="var(--brand-navy)" stroke-width="1.5" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-content"><p style="font-size:15px;color:var(--ink-500);line-height:1.75;margin:0;">El sistema esta listo en 12-14 semanas. Muchos clientes generan primeras ventas desde las primeras semanas.</p></div></div>
+            <div class="faq-item"><button class="faq-header" onclick="toggleFaq(this)"><span style="font-size:16px;font-weight:500;color:var(--brand-navy);">¿Necesito experiencia en ventas?</span><span class="faq-icon"><svg width="12" height="12" fill="none" stroke="var(--brand-navy)" stroke-width="1.5" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-content"><p style="font-size:15px;color:var(--ink-500);line-height:1.75;margin:0;">No. Nosotros construimos el sistema por ti. Solo necesitas tu experiencia y compromiso.</p></div></div>
+            <div class="faq-item"><button class="faq-header" onclick="toggleFaq(this)"><span style="font-size:16px;font-weight:500;color:var(--brand-navy);">¿Es un curso o una mentoria?</span><span class="faq-icon"><svg width="12" height="12" fill="none" stroke="var(--brand-navy)" stroke-width="1.5" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-content"><p style="font-size:15px;color:var(--ink-500);line-height:1.75;margin:0;">Ninguno. Es un servicio done-for-you. Construimos tu sistema completo contigo.</p></div></div>
+            <div class="faq-item" style="border-bottom:none;"><button class="faq-header" onclick="toggleFaq(this)"><span style="font-size:16px;font-weight:500;color:var(--brand-navy);">¿Que pasa despues de las 12 semanas?</span><span class="faq-icon"><svg width="12" height="12" fill="none" stroke="var(--brand-navy)" stroke-width="1.5" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-content"><p style="font-size:15px;color:var(--ink-500);line-height:1.75;margin:0;">Tu sistema sigue funcionando. Las automatizaciones trabajan solas. Y tienes acompañamiento continuo.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== CTA ====== -->
+<section id="agendar" style="padding:40px 32px 120px;">
+    <div style="max-width:900px;margin:0 auto;text-align:center;" class="reveal-scale">
+        <div class="cta-bg" style="background:var(--brand-navy-deep);border-radius:20px;padding:80px 48px;">
+            <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(32px,4.5vw,52px);color:#fff;margin:0 0 16px;letter-spacing:-0.02em;position:relative;z-index:1;">¿Listo para construir<br>tu negocio premium?</h2>
+            <p style="font-size:17px;color:rgba(255,255,255,0.55);max-width:460px;margin:0 auto 40px;line-height:1.75;position:relative;z-index:1;">Agenda una llamada gratuita y descubramos como convertir tu experiencia en ingresos predecibles.</p>
+            <a href="#" class="btn-white" style="position:relative;z-index:1;font-size:16px;padding:16px 36px;"><span>Agendar mi llamada gratis</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+        </div>
+    </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer style="padding:48px 32px;border-top:1px solid var(--ink-100);background:var(--warm);">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+            <img src="brand_assets/Alta_Studio_Logo_fondoneutro.png" alt="Alta Studio" style="height:32px;width:auto;opacity:0.7;">
+            <span style="font-size:15px;font-weight:600;color:var(--brand-navy);opacity:0.6;">Alta Studio</span>
+        </div>
+        <div style="display:flex;gap:28px;flex-wrap:wrap;">
+            <a href="#sistema" style="color:var(--ink-400);text-decoration:none;font-size:13px;font-weight:500;">El Sistema</a>
+            <a href="#proceso" style="color:var(--ink-400);text-decoration:none;font-size:13px;font-weight:500;">Proceso</a>
+            <a href="#entregables" style="color:var(--ink-400);text-decoration:none;font-size:13px;font-weight:500;">Entregables</a>
+            <a href="#resultados" style="color:var(--ink-400);text-decoration:none;font-size:13px;font-weight:500;">Resultados</a>
+            <a href="#faq" style="color:var(--ink-400);text-decoration:none;font-size:13px;font-weight:500;">FAQ</a>
+        </div>
+        <p style="font-size:12px;color:var(--ink-300);margin:0;">&copy; 2026 Alta Studio. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<script>
+// ===== HERO PARTICLES =====
+(function(){const c=document.getElementById('heroParticles');if(!c)return;const colors=['rgba(59,181,208,0.3)','rgba(26,58,92,0.2)','rgba(232,160,64,0.2)'];for(let i=0;i<20;i++){const p=document.createElement('div');p.className='hero-particle';const s=3+Math.random()*5;p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${8+Math.random()*12}s;animation-delay:${-Math.random()*20}s;`;c.appendChild(p);}})();
+
+// ===== ELEGANT SHAPES ENTRANCE =====
+document.querySelectorAll('.elegant-shape').forEach(el=>{
+    const delay=parseFloat(el.dataset.shapeDelay||0)*1000;
+    setTimeout(()=>el.classList.add('animate-in'),delay);
+});
+
+// ===== FAQ =====
+function toggleFaq(h){const c=h.nextElementSibling,i=h.querySelector('.faq-icon'),o=c.classList.contains('open');document.querySelectorAll('.faq-content').forEach(x=>x.classList.remove('open'));document.querySelectorAll('.faq-icon').forEach(x=>x.classList.remove('rotated'));if(!o){c.classList.add('open');i.classList.add('rotated');}}
+
+// ===== SCROLL REVEAL (unified) =====
+const revealObs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');// Animate stat bars inside
+e.target.querySelectorAll('.stat-bar-fill').forEach(b=>{b.style.width=b.dataset.width;});// Animate text highlights
+e.target.querySelectorAll('.text-highlight').forEach(t=>t.classList.add('active'));}});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale,.reveal-clip,.reveal-blur,.reveal-rotate,.stagger-children').forEach(el=>revealObs.observe(el));
+// Also observe parents of text-highlights
+document.querySelectorAll('.text-highlight').forEach(el=>{const p=el.closest('.reveal,.reveal-left,.reveal-right');if(p)revealObs.observe(p);else{revealObs.observe(el.parentElement);}});
+
+// Fallback for screenshots
+setTimeout(()=>{document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale,.reveal-clip,.reveal-blur,.reveal-rotate,.stagger-children').forEach(el=>el.classList.add('visible'));document.querySelectorAll('.text-highlight').forEach(t=>t.classList.add('active'));document.querySelectorAll('.stat-bar-fill').forEach(b=>{b.style.width=b.dataset.width;});},900);
+
+// ===== NAV SCROLL =====
+const nav=document.getElementById('mainNav');window.addEventListener('scroll',()=>{nav.classList.toggle('nav-scrolled',window.scrollY>40);});
+
+// ===== SCROLL PROGRESS =====
+const sp=document.getElementById('scrollProgress');window.addEventListener('scroll',()=>{sp.style.width=(document.documentElement.scrollTop/(document.documentElement.scrollHeight-document.documentElement.clientHeight))*100+'%';});
+
+// ===== ACTIVE NAV =====
+const secs=document.querySelectorAll('section[id]'),nls=document.querySelectorAll('.nav-link[data-section]');
+window.addEventListener('scroll',()=>{let cur='';secs.forEach(s=>{if(window.scrollY>=s.offsetTop-200)cur=s.id;});nls.forEach(l=>{l.classList.toggle('active',l.dataset.section===cur);});});
+
+// ===== COUNTERS =====
+let ca=false;const co=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting&&!ca){ca=true;document.querySelectorAll('.stat-number').forEach(c=>{const t=parseInt(c.dataset.target),sf=c.dataset.suffix||'',d=1800,st=performance.now();function u(n){const el=n-st,p=Math.min(el/d,1),ea=1-Math.pow(1-p,3);c.textContent=Math.round(t*ea)+sf;if(p<1)requestAnimationFrame(u);}requestAnimationFrame(u);});}});},{threshold:0.5});
+document.querySelectorAll('.stat-number').forEach(el=>co.observe(el.parentElement));
+
+// ===== PROCESS LINE =====
+const po=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const f=document.getElementById('processLineFill');if(f)f.style.width='100%';document.querySelectorAll('.process-step').forEach((s,i)=>{setTimeout(()=>s.classList.add('active'),300+i*350);});}});},{threshold:0.3});
+const pg=document.getElementById('processGrid');if(pg)po.observe(pg);
+
+// ===== TILT =====
+document.querySelectorAll('.tilt-card').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),rx=(e.clientY-r.top-r.height/2)/(r.height/2)*-3,ry=(e.clientX-r.left-r.width/2)/(r.width/2)*3;c.style.transform=`perspective(600px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;});c.addEventListener('mouseleave',()=>{c.style.transform='perspective(600px) rotateX(0) rotateY(0) translateY(0)';});});
+
+// ===== PARALLAX ON SCROLL =====
+window.addEventListener('scroll',()=>{const sy=window.scrollY;document.querySelectorAll('.parallax-el').forEach(el=>{const speed=parseFloat(el.dataset.speed)||0.02;const rect=el.getBoundingClientRect();const offset=(rect.top+rect.height/2-window.innerHeight/2)*speed;el.style.transform=`translateY(${offset}px)`;});},{passive:true});
+
+// ===== CURSOR =====
+const cd=document.getElementById('cursorDot');let mx=0,my=0,dx=0,dy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX-4;my=e.clientY-4;cd.classList.add('visible');});
+document.addEventListener('mouseleave',()=>cd.classList.remove('visible'));
+function ac(){dx+=(mx-dx)*0.15;dy+=(my-dy)*0.15;cd.style.left=dx+'px';cd.style.top=dy+'px';requestAnimationFrame(ac);}ac();
+document.querySelectorAll('a,button,.card,.card-dark,.testimonial-card').forEach(el=>{el.addEventListener('mouseenter',()=>cd.classList.add('hovering'));el.addEventListener('mouseleave',()=>cd.classList.remove('hovering'));});
+
+// ===== SMOOTH SCROLL =====
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});});
+</script>
+</body>
+</html>
